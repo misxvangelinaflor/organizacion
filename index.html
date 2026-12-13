@@ -32,22 +32,25 @@ label>*{color:var(--texto);width:100%;min-width:0}
 .fila{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--linea);padding:10px 0}
 .mal{color:var(--mal)}
 progress{width:100%;accent-color:var(--azul)}
+#impresion{display:none}
+@media print{header,nav,main{display:none}#impresion{display:block;font-size:11px}body{background:#fff;color:#000}table{width:100%;border-collapse:collapse;margin-bottom:14px}th,td{border:1px solid #999;padding:3px 5px;text-align:left}tr{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header><h1>XV de Angelina</h1><div class="num" id="dias"></div><div>Sábado 7 de agosto de 2027, 21:00</div></header>
 <nav id="nav" hidden></nav>
 <main id="main">Cargando…</main>
+<div id="impresion"></div>
 
 <script type="module">
 // 1) Pegá acá la configuración de tu proyecto de Firebase (ver README)
 const firebaseConfig = null;
 
 const CAPACIDAD = 200;
-const RUBROS = ["Salón","Catering (entrada, barra y postre)","Fotografía","DJ, sonido e iluminación","Decoración","Mobiliario (sillas, mesas, freezer, heladeras)","Cotillón","Maquillaje","Souvenirs: vasos de recuerdo","Stickers para los vasos","Regalos para la mesa principal","Centros de mesa","Otros"];
+const RUBROS = ["Salón","Catering (entrada, barra y postre)","Fotografía","DJ, sonido e iluminación","Decoración","Mobiliario (sillas, mesas, freezer, heladeras)","Cotillón","Maquillaje","Tela para el vestido","Modista","Souvenirs: vasos de recuerdo","Stickers para los vasos","Regalos para la mesa principal","Centros de mesa","Otros"];
 const f = (k,l,t="text",o) => ({k,l,t,o});
 const ESQUEMA = {
-  invitados:[f("nombre","Nombre o familia"),f("personas","Cantidad de personas","number"),f("invitacion","Invitación","select",["Cena","Trasnoche"]),f("grupo","Grupo","select",["Familia","Amigos de Angelina","Amigos de la familia","Otros"]),f("estado","Confirmación","select",["Pendiente","Confirmado","No asiste"]),f("menu","Menú","select",["Común","Vegetariano","Sin TACC","Infantil","Otro"]),f("mesa","Mesa N.º","number"),f("nota","Nota")],
+  invitados:[f("nombre","Nombre"),f("apellido","Apellido"),f("dni","DNI"),f("invitacion","Invitación","select",["Cena","Trasnoche"]),f("grupo","Grupo","select",["Familia","Amigos de Angelina","Amigos de la familia","Otros"]),f("estado","Confirmación","select",["Pendiente","Confirmado","No asiste"]),f("menu","Menú","select",["Común","Vegetariano","Sin TACC","Infantil","Otro"]),f("mesa","Mesa","select",["Sin mesa","Principal",...Array.from({length:20},(_,i)=>String(i+1))]),f("precio","Precio de la tarjeta (en pesos)","number"),f("tarjeta","¿Pagó la tarjeta?","select",["Pendiente","Pagada"]),f("nota","Nota")],
   servicios:[f("rubro","Servicio","select",RUBROS),f("nombre","Proveedor o detalle"),f("contacto","Contacto"),f("cantidad","Cantidad (unidades)","number"),f("cenas","Cenas contratadas (solo catering)","number"),f("trasnoches","Trasnoches contratados (solo catering)","number"),f("estado","Estado","select",["Averiguando","Señado","Contratado","Comprado","Descartado"]),f("monto","Precio total","number"),f("moneda","Moneda","select",["ARS","USD"]),f("nota","Nota")],
   pagos:[f("servicio","Servicio","select",RUBROS),f("nombre","Concepto (seña, cuota 1…)"),f("monto","Monto","number"),f("moneda","Moneda","select",["ARS","USD"]),f("cotizacion","Cotización del dólar ese día (en pesos)","number"),f("fecha","Vence o se pagó el","date"),f("estado","Estado","select",["Pendiente","Pagado"]),f("quien","Quién paga")]
 };
@@ -88,23 +91,63 @@ function inicio(){
     return caja(titulo, `${c} de ${total}`, `${p} sin confirmar. ${libres<0?`<span class="mal">Faltan ${-libres}: hay que agregar</span>`:`Quedan ${libres}`}`);
   };
   const catering = cupo("Cena","cenas",80,"Cenas confirmadas") + cupo("Trasnoche","trasnoches",30,"Trasnoches confirmados");
+  const cobradas = inv.filter(x=>x.tarjeta==="Pagada" && +x.precio>0);
+  const porCobrar = inv.filter(x=>x.tarjeta!=="Pagada" && x.estado!=="No asiste" && +x.precio>0);
+  const sumaT = l => plata(suma(l, x=>+x.precio),"ARS");
+  const tarjetas = caja("Tarjetas cobradas", sumaT(cobradas), `${cobradas.length} pagadas`) + caja("Tarjetas pendientes", sumaT(porCobrar), `${porCobrar.length} sin pagar`);
   const dinero = ["ARS","USD"].map(m => {
     const total = suma(datos.servicios.filter(s=>s.moneda===m && ["Señado","Contratado","Comprado"].includes(s.estado)), s=>+s.monto);
     const pagado = suma(datos.pagos.filter(p=>p.estado==="Pagado" && monedaPactada(p)===m), convertido);
     return caja(`Saldo en ${m==="ARS"?"pesos":"dólares"}`, plata(total-pagado,m), `Pagado ${plata(pagado,m)} de ${plata(total,m)}`);
   }).join("");
   const prox = datos.pagos.filter(p=>p.estado==="Pendiente").sort((a,b)=>(a.fecha||"9").localeCompare(b.fecha||"9")).slice(0,5);
-  return `<div class="grid">${caja("Confirmados",conf,`de ${CAPACIDAD} lugares`)}${caja("Sin confirmar",pend,"personas")}${caja("Lugares libres",CAPACIDAD-conf-pend,"contando pendientes")}${catering}${dinero}</div>
+  return `<div class="grid">${caja("Confirmados",conf,`de ${CAPACIDAD} lugares`)}${caja("Sin confirmar",pend,"personas")}${caja("Lugares libres",CAPACIDAD-conf-pend,"contando pendientes")}${catering}${tarjetas}${dinero}</div>
   <progress max="${CAPACIDAD}" value="${conf}" aria-label="Capacidad confirmada"></progress>
   ${conf+pend>CAPACIDAD?`<p class="mal">La lista supera la capacidad del salón.</p>`:""}
   ${datos.pagos.some(p=>p.estado==="Pagado" && convertido(p)===null)?`<p class="mal">Hay pagos sin cotización: no se descuentan del saldo. Completalos en Pagos.</p>`:""}
   <h2>Próximos pagos</h2>${prox.map(p=>`<div class="fila"><span>${esc(p.servicio)}: ${esc(p.nombre)}<br><small class="${p.fecha && p.fecha<hoy?"mal":""}">${p.fecha?p.fecha.split("-").reverse().join("/"):"Sin fecha"}${p.fecha && p.fecha<hoy?" (vencido)":""}</small></span><b>${plata(+p.monto||0,p.moneda)}</b></div>`).join("") || "<p>No hay pagos pendientes cargados.</p>"}`;
 }
 
+const CUPO_MESA = 10; // en la principal no se cuenta a la quinceañera
+const tieneMesa = x => x.mesa && x.mesa !== "Sin mesa" && x.estado !== "No asiste";
+function porMesa(){
+  const m = {Principal:[]};
+  datos.invitados.filter(tieneMesa).forEach(x => (m[x.mesa] ||= []).push(x));
+  return Object.entries(m).sort(([a],[b]) => a==="Principal" ? -1 : b==="Principal" ? 1 : a-b);
+}
+const tituloMesa = n => n==="Principal" ? "Mesa principal" : "Mesa "+n;
+const estadoMesa = l => l.length>CUPO_MESA ? `Excedida por ${l.length-CUPO_MESA}` : l.length<CUPO_MESA ? `Incompleta: faltan ${CUPO_MESA-l.length}` : "Completa";
+const botonPdf = '<p><button class="pri" data-pdf>Descargar PDF / Imprimir</button></p>';
+
 function mesas(){
-  const m = {};
-  datos.invitados.filter(x=>x.estado!=="No asiste").forEach(x => (m[x.mesa || "Sin mesa"] ||= []).push(x));
-  return `<p><small>La mesa se asigna al editar cada invitado.</small></p><div class="grid">${Object.entries(m).map(([n,l])=>`<div class="caja"><h3>${n==="Sin mesa"?n:"Mesa "+esc(n)}</h3><small>${personas(l)} personas</small>${l.map(x=>`<div>${esc(x.nombre)} (${esc(x.personas||1)})</div>`).join("")}</div>`).join("") || "<p>Cargá invitados para armar las mesas.</p>"}</div>`;
+  const sin = datos.invitados.filter(x=>!tieneMesa(x) && x.estado!=="No asiste");
+  return `${botonPdf}<p><small>La mesa se asigna al editar cada invitado.</small></p><div class="grid">${porMesa().map(([n,l])=>`<div class="caja" ${n==="Principal"?'style="border:2px solid var(--azul)"':""}><h3>${esc(tituloMesa(n))}</h3><small class="${l.length===CUPO_MESA?"":"mal"}">${l.length}/${CUPO_MESA}. ${estadoMesa(l)}</small>${n==="Principal"?"<div><b>Angelina (quinceañera)</b></div>":""}${l.map(x=>`<div>${esc(x.nombre)} ${esc(x.apellido)}</div>`).join("")}</div>`).join("")}</div>${sin.length?`<h3>Sin mesa (${sin.length})</h3><p>${sin.map(x=>esc(`${x.nombre} ${x.apellido||""}`)).join(", ")}</p>`:""}`;
+}
+
+// Listados para imprimir o guardar como PDF
+const fechaAr = d => d ? d.split("-").reverse().join("/") : "";
+const tabla = (cab,filas) => `<table><tr>${cab.map(c=>`<th>${c}</th>`).join("")}</tr>${filas.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`;
+function informe(v){
+  let h = `<h2>XV de Angelina: ${v}</h2><p>Emitido el ${fechaAr(hoy)}</p>`;
+  if (v==="mesas") return h + porMesa().map(([n,l]) => {
+    const nombres = l.map(x=>[`${x.apellido||""} ${x.nombre}`, x.dni, x.menu]);
+    if (n==="Principal") nombres.unshift(["Angelina (quinceañera)","",""]);
+    return `<h3>${esc(tituloMesa(n))} (${estadoMesa(l)})</h3>${tabla(["Invitado","DNI","Menú"],nombres)}`;
+  }).join("");
+  if (v==="invitados") {
+    const l = [...datos.invitados].sort((a,b)=>`${a.apellido} ${a.nombre}`.localeCompare(`${b.apellido} ${b.nombre}`,"es"));
+    return h + `<p>Total: ${l.length}</p>` + tabla(["Apellido","Nombre","DNI","Invitación","Confirmación","Menú","Mesa","Tarjeta","Pago"], l.map(x=>[x.apellido,x.nombre,x.dni,x.invitacion,x.estado,x.menu,x.mesa,+x.precio>0?plata(+x.precio,"ARS"):"",+x.precio>0?x.tarjeta:""]));
+  }
+  const pagos = [...datos.pagos].sort((a,b)=>(a.fecha||"").localeCompare(b.fecha||""));
+  const resumen = datos.servicios.filter(s=>["Señado","Contratado","Comprado"].includes(s.estado)).map(s => {
+    const pagado = suma(pagos.filter(p=>p.estado==="Pagado" && p.servicio===s.rubro && monedaPactada(p)===s.moneda), convertido);
+    return {s,pagado};
+  });
+  const unicos = resumen.filter((r,i)=>resumen.findIndex(o=>o.s.rubro===r.s.rubro && o.s.moneda===r.s.moneda)===i);
+  return h + "<h3>Saldo por servicio</h3>" + tabla(["Servicio","Total","Pagado","Saldo"], unicos.map(({s,pagado})=>{
+    const total = suma(resumen.filter(o=>o.s.rubro===s.rubro && o.s.moneda===s.moneda), o=>+o.s.monto);
+    return [s.rubro, plata(total,s.moneda), plata(pagado,s.moneda), plata(total-pagado,s.moneda)];
+  })) + "<h3>Detalle de pagos</h3>" + tabla(["Fecha","Servicio","Concepto","Importe","Cotización","Estado","Quién"], pagos.map(p=>[fechaAr(p.fecha),p.servicio,p.nombre,plata(+p.monto||0,p.moneda),+p.cotizacion>0?plata(+p.cotizacion,"ARS"):"",p.estado,p.quien]));
 }
 
 function lista(col){
@@ -112,11 +155,11 @@ function lista(col){
   const campo = c => c.t==="select"
     ? `<select name="${c.k}">${c.o.map(o=>`<option ${e[c.k]===o?"selected":""}>${o}</option>`).join("")}</select>`
     : `<input name="${c.k}" type="${c.t}" ${c.t==="number"?'min="0" step="any"':""} ${c.k==="nombre"?"required":""} value="${esc(e[c.k])}">`;
-  const resumen = x => col==="invitados" ? `${x.personas||1} pers. | ${x.invitacion||"Cena"} | ${x.estado} | ${x.menu}${x.mesa?" | Mesa "+x.mesa:""}`
+  const resumen = x => col==="invitados" ? `${x.dni?"DNI "+x.dni+" | ":""}${x.invitacion||"Cena"} | ${x.estado} | ${x.menu}${x.mesa&&x.mesa!=="Sin mesa"?" | "+tituloMesa(x.mesa):""}${+x.precio>0?" | "+plata(+x.precio,"ARS")+" "+(x.tarjeta||"Pendiente"):""}`
     : col==="servicios" ? `${x.rubro}${x.cantidad?" | "+x.cantidad+" u.":""} | ${x.estado} | ${plata(+x.monto||0,x.moneda)}${x.contacto?" | "+x.contacto:""}`
     : `${x.servicio} | ${plata(+x.monto||0,x.moneda)} | ${x.estado}${x.fecha?" | "+x.fecha.split("-").reverse().join("/"):""}${x.quien?" | "+x.quien:""}${equivale(x)}`;
-  return `<div class="caja"><h2>${editando?"Editar":"Agregar"}</h2><form id="form">${ESQUEMA[col].map(c=>`<label>${c.l}${campo(c)}</label>`).join("")}<button class="pri">Guardar</button>${editando?'<button type="button" data-cancelar>Cancelar</button>':""}</form></div>
-  ${datos[col].map(x=>`<div class="fila"><span><b>${esc(x.nombre)}</b><br><small>${esc(resumen(x))}${x.nota?" | "+esc(x.nota):""}</small></span><span><button data-editar="${x.id}">Editar</button> <button data-borrar="${x.id}">Borrar</button></span></div>`).join("") || "<p>Todavía no hay registros. Cargá el primero arriba.</p>"}`;
+  return `${col==="servicios"?"":botonPdf}<div class="caja"><h2>${editando?"Editar":"Agregar"}</h2><form id="form">${ESQUEMA[col].map(c=>`<label>${c.l}${campo(c)}</label>`).join("")}<button class="pri">Guardar</button>${editando?'<button type="button" data-cancelar>Cancelar</button>':""}</form></div>
+  ${datos[col].map(x=>`<div class="fila"><span><b>${esc(x.nombre)} ${esc(x.apellido)}</b><br><small>${esc(resumen(x))}${x.nota?" | "+esc(x.nota):""}</small></span><span><button data-editar="${x.id}">Editar</button> <button data-borrar="${x.id}">Borrar</button></span></div>`).join("") || "<p>Todavía no hay registros. Cargá el primero arriba.</p>"}`;
 }
 
 function dibujar(){
@@ -129,6 +172,7 @@ const actualizar = () => { if (!$("form")?.contains(document.activeElement)) dib
 
 document.addEventListener("click", async ev => {
   const d = ev.target.dataset;
+  if ("pdf" in d) { $("impresion").innerHTML = informe(vista); print(); }
   if (d.vista) { vista = d.vista; editando = null; dibujar(); }
   if (d.editar) { editando = d.editar; dibujar(); scrollTo(0,0); }
   if ("cancelar" in d) { editando = null; dibujar(); }
@@ -140,7 +184,9 @@ document.addEventListener("submit", async ev => {
   ev.preventDefault();
   const v = Object.fromEntries(new FormData(ev.target));
   if (vista==="pagos" && v.estado==="Pagado" && convertido(v)===null) return alert("Anotá la cotización del dólar del día del pago.");
-  const boton = ev.target.querySelector(".pri"); boton.disabled = true;
+  if (vista==="invitados" && tieneMesa(v) && datos.invitados.filter(x=>x.id!==editando && tieneMesa(x) && x.mesa===v.mesa).length >= CUPO_MESA)
+    return alert(`${tituloMesa(v.mesa)} ya está completa (${CUPO_MESA} invitados). Elegí otra mesa.`);
+  const boton = ev.target.querySelector("form .pri, button.pri"); boton.disabled = true;
   try {
     await guardar(vista, editando, v);
     editando = null; document.activeElement.blur(); dibujar();
