@@ -2,38 +2,55 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>XV de Angelina</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--fondo:#f7f9fc;--caja:#fff;--texto:#1c2b3f;--suave:#5d6b7e;--azul:#1f4e8c;--linea:#e1e7ef;--mal:#b3261e;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--fondo:#0f1724;--caja:#172233;--texto:#eaf0f8;--suave:#9fadc0;--azul:#8ab4ee;--linea:#2a3950;--mal:#f2938c;color-scheme:dark}}
+:root{--fondo:#fff;--caja:#fff;--texto:#0b0d12;--suave:#565d6b;--azul:#1747a6;--celeste:#7cb8f5;--linea:#e3e8f0;--mal:#b3261e;--ok:#17704a;color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.5 Figtree,system-ui,sans-serif}
-h1,h2,h3,.num{font-weight:600;margin:0}
-header{background:var(--caja);color:var(--texto);text-align:center;padding:28px 16px;border-bottom:1px solid var(--linea)}
-h1{font-size:clamp(2rem,8vw,3.4rem)}
-.num{font-size:clamp(3rem,16vw,6rem);color:var(--azul);line-height:1.1}
-nav{display:flex;gap:4px;overflow-x:auto;padding:8px;position:sticky;top:0;background:var(--fondo)}
-main{max-width:900px;margin:auto;padding:12px}
-button,input,select{font:inherit;color:inherit;border:1px solid var(--linea);border-radius:8px;background:var(--caja);padding:8px 12px}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.45 Figtree,-apple-system,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,.num{margin:0;font-weight:600;line-height:1.2}
+header{background:#fff;color:#0b0d12;padding:calc(20px + env(safe-area-inset-top)) 20px 18px;border-bottom:3px solid #0b0d12;text-align:center}
+header .num{font-size:2.4rem;color:var(--azul);margin:6px 0}
+h1{font-size:1.3rem}h2{margin:22px 0 10px;font-size:1.15rem}
+main{max-width:900px;margin:auto;padding:14px}
+button,input,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--linea);border-radius:12px;background:var(--caja);padding:8px 14px}
 button{cursor:pointer}
-button.act,button.pri{background:var(--azul);border-color:var(--azul);color:var(--caja)}
-:focus-visible{outline:3px solid var(--azul)}
-nav button{flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
-.caja{background:var(--caja);border:1px solid var(--linea);border-radius:12px;padding:14px}
-.caja .num{font-size:1.8rem;color:var(--azul)}
-small{color:var(--suave)}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
-label{display:grid;font-size:.85rem;color:var(--suave)}
+button.pri{background:var(--azul);border-color:var(--azul);color:#fff}
+button.act{background:#0b0d12;border-color:#0b0d12;color:#fff}
+:focus-visible{outline:3px solid var(--celeste)}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;background:var(--caja);border-top:1px solid var(--linea);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav[hidden]{display:none}
+nav button{flex:1;border:0;padding:4px 0;font-size:.72rem;color:var(--suave);display:grid;justify-items:center;gap:2px}
+nav button.act{background:#eef3fc;color:var(--azul);font-weight:600}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:720px){body{padding-bottom:30px}nav{position:sticky;top:0;bottom:auto;justify-content:center;border:0;border-bottom:1px solid var(--linea)}nav button{flex:0 0 120px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.ancho{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px}
+.caja{background:var(--caja);box-shadow:0 2px 10px #0b0d120d;border:1px solid var(--linea);border-radius:18px;padding:16px;min-width:0;overflow-wrap:anywhere}
+.caja .num{font-size:1.35rem;color:var(--azul);margin:4px 0}
+small{color:var(--suave)}.mal{color:var(--mal)}.ok{color:var(--ok)}
+.barra{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.barra input{flex:1 1 100%}
+.barra button{min-height:36px;padding:4px 12px;font-size:.85rem;border-radius:99px}
+.fila{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--linea);padding:10px 0}
+.pill{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:1px 9px;font-size:.78rem;margin:4px 4px 0 0;color:var(--suave)}
+.pill.ok{color:var(--ok)}.pill.mal{color:var(--mal)}.pill.az{color:var(--azul)}
+.cab{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.cab h3{font-size:1.05rem}
+section.caja{border-top:4px solid #0b0d12}
+.acc{display:flex;gap:6px}.acc button{width:40px;min-height:40px;padding:0;display:grid;place-items:center}
+progress{width:100%;height:8px;accent-color:var(--azul)}
+.anillo{width:130px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:8px auto;background:conic-gradient(var(--azul) calc(var(--p)*1%),var(--linea) 0)}
+.anillo b{width:100px;aspect-ratio:1;border-radius:50%;background:var(--caja);display:grid;place-items:center;font-size:1.5rem}
+.hoja{position:fixed;inset:0;z-index:10;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+.hoja>div{background:var(--caja);width:100%;max-width:560px;max-height:90dvh;overflow:auto;border-radius:22px 22px 0 0;padding:4px 18px calc(18px + env(safe-area-inset-bottom))}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:grid;gap:4px;font-size:.85rem;color:var(--suave)}
 label>*{color:var(--texto);width:100%;min-width:0}
-.fila{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--linea);padding:10px 0}
-.mal{color:var(--mal)}
-progress{width:100%;accent-color:var(--azul)}
 #impresion{display:none}
-@media print{header,nav,main{display:none}#impresion{display:block;font-size:11px}body{background:#fff;color:#000}table{width:100%;border-collapse:collapse;margin-bottom:14px}th,td{border:1px solid #999;padding:3px 5px;text-align:left}tr{break-inside:avoid}}
+@media print{header,nav,main{display:none}#impresion{display:block;font-size:11px}body{background:#fff;color:#000;padding:0}table{width:100%;border-collapse:collapse;margin-bottom:14px}th,td{border:1px solid #999;padding:3px 5px;text-align:left}tr{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -59,7 +76,7 @@ const f = (k,l,t="text",o) => ({k,l,t,o});
 const ESQUEMA = {
   invitados:[f("nombre","Nombre"),f("apellido","Apellido"),f("dni","DNI"),f("invitacion","Invitación","select",["Cena","Trasnoche"]),f("grupo","Grupo","select",["Familia","Amigos de Angelina","Amigos de la familia","Otros"]),f("estado","Confirmación","select",["Pendiente","Confirmado","No asiste"]),f("menu","Menú","select",["Común","Vegetariano","Sin TACC","Infantil","Otro"]),f("mesa","Mesa","select",["Sin mesa","Principal",...Array.from({length:20},(_,i)=>String(i+1))]),f("precio","Precio de la tarjeta (en pesos)","number"),f("tarjeta","¿Pagó la tarjeta?","select",["Pendiente","Pagada"]),f("nota","Nota")],
   servicios:[f("rubro","Servicio","select",RUBROS),f("nombre","Proveedor o detalle"),f("contacto","Contacto"),f("cantidad","Cantidad (unidades)","number"),f("cenas","Cenas contratadas (solo catering)","number"),f("trasnoches","Trasnoches contratados (solo catering)","number"),f("estado","Estado","select",["Averiguando","Señado","Contratado","Comprado","Descartado"]),f("monto","Precio total","number"),f("moneda","Moneda","select",["ARS","USD"]),f("nota","Nota")],
-  pagos:[f("servicio","Servicio","select",RUBROS),f("nombre","Concepto (seña, cuota 1…)"),f("monto","Monto","number"),f("moneda","Moneda","select",["ARS","USD"]),f("cotizacion","Cotización del dólar ese día (en pesos)","number"),f("fecha","Vence o se pagó el","date"),f("estado","Estado","select",["Pendiente","Pagado"]),f("quien","Quién paga")]
+  pagos:[f("servicio","Servicio","select",RUBROS),f("nombre","Concepto (seña, cuota 1…)"),f("monto","Monto","number"),f("moneda","Moneda","select",["ARS","USD"]),f("cotizacion","Cotización del dólar ese día (en pesos)","number"),f("fecha","Fecha","date"),f("estado","Estado","select",["Pendiente","Pagado"]),f("quien","Quién paga")]
 };
 const datos = {invitados:[],servicios:[],pagos:[]};
 let vista = "inicio", editando = null, guardar, borrar;
@@ -76,7 +93,7 @@ $("dias").textContent = falta > 0 ? `Faltan ${Math.ceil(falta/864e5)} días` : "
 // Moneda en la que se pactó el servicio de ese pago
 function monedaPactada(p){
   const l = datos.servicios.filter(s=>s.rubro===p.servicio && ["Señado","Contratado","Comprado"].includes(s.estado));
-  return (l.find(s=>s.moneda===p.moneda) || l[0] || p).moneda;
+  return (l.find(s=>s.moneda===p.moneda) || l[0] || datos.pagos.find(x=>x.servicio===p.servicio) || p).moneda;
 }
 // Importe del pago convertido a esa moneda, con la cotización guardada en el pago
 function convertido(p){
@@ -86,33 +103,48 @@ function convertido(p){
 }
 const equivale = p => p.moneda === monedaPactada(p) ? "" : convertido(p) === null ? " | FALTA COTIZACIÓN" : ` | equivale a ${plata(convertido(p),monedaPactada(p))} (dólar a ${plata(+p.cotizacion,"ARS")})`;
 
+const vigente = s => ["Señado","Contratado","Comprado"].includes(s.estado);
+// Última cotización cargada: solo se usa para estimar lo que todavía no se pagó
+const cotRef = () => +([...datos.pagos].filter(p=>+p.cotizacion>0).sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||""))[0]?.cotizacion) || 0;
+const en = (p,m) => p.moneda===m ? +p.monto||0 : +p.cotizacion>0 ? (m==="USD" ? p.monto/p.cotizacion : p.monto*p.cotizacion) : 0;
+const caja = (t,v,x="") => `<div class="caja"><small>${t}</small><div class="num">${v}</div><small>${x}</small></div>`;
+// Un grupo por servicio y moneda pactada
+function cuentas(){
+  const g = {};
+  const de = (r,m) => g[r+"|"+m] ||= {rubro:r,moneda:m,total:0,pagado:0,pagos:[]};
+  datos.servicios.filter(vigente).forEach(x => de(x.rubro,x.moneda).total += +x.monto||0);
+  datos.pagos.forEach(p => { const c = de(p.servicio,monedaPactada(p)); c.pagos.push(p); if (p.estado==="Pagado") c.pagado += convertido(p)||0; });
+  return Object.values(g).sort((a,b)=>RUBROS.indexOf(a.rubro)-RUBROS.indexOf(b.rubro));
+}
 function inicio(){
-  const inv = datos.invitados, conf = personas(inv.filter(x=>x.estado==="Confirmado"));
-  const pend = personas(inv.filter(x=>x.estado==="Pendiente"));
-  const caja = (t,v,s="") => `<div class="caja"><small>${t}</small><div class="num">${v}</div><small>${s}</small></div>`;
+  const inv = datos.invitados, conf = personas(inv.filter(x=>x.estado==="Confirmado")), pend = personas(inv.filter(x=>x.estado==="Pendiente"));
+  const ref = cotRef(), c = cuentas(), pagados = datos.pagos.filter(p=>p.estado==="Pagado");
+  const ars = (n,m) => m==="ARS" ? n : n*ref;
+  const saldo = m => suma(c.filter(x=>x.moneda===m && x.total), x=>Math.max(x.total-x.pagado,0));
+  const pagARS = suma(pagados,p=>en(p,"ARS")), pagUSD = suma(pagados,p=>en(p,"USD"));
+  const salARS = saldo("ARS")+saldo("USD")*ref, salUSD = ref ? salARS/ref : saldo("USD");
+  const total = suma(c,x=>ars(x.total,x.moneda));
+  const pct = total ? Math.min(100,Math.round(suma(c.filter(x=>x.total),x=>ars(Math.min(x.pagado,x.total),x.moneda))/total*100)) : 0;
+  const doble = (a,u) => `${plata(a,"ARS")}<br>${plata(u,"USD")}`;
+  const dist = c.filter(x=>x.total).map(x=>({r:x.rubro,v:ars(x.total,x.moneda),t:plata(x.total,x.moneda)})).sort((a,b)=>b.v-a.v);
+  const max = Math.max(1,...dist.map(x=>x.v));
   const cupo = (tipo,campo,base,titulo) => {
-    const l = datos.servicios.filter(s=>s.rubro.startsWith("Catering") && ["Señado","Contratado","Comprado"].includes(s.estado));
-    const total = suma(l, s=>+s[campo]) || base;
+    const tot = suma(datos.servicios.filter(x=>x.rubro.startsWith("Catering") && vigente(x)), x=>+x[campo]) || base;
     const de = e => personas(inv.filter(x=>(x.invitacion||"Cena")===tipo && x.estado===e));
-    const c = de("Confirmado"), p = de("Pendiente"), libres = total-c-p;
-    return caja(titulo, `${c} de ${total}`, `${p} sin confirmar. ${libres<0?`<span class="mal">Faltan ${-libres}: hay que agregar</span>`:`Quedan ${libres}`}`);
+    const a = de("Confirmado"), b = de("Pendiente"), libres = tot-a-b;
+    return caja(titulo,`${a} de ${tot}`,`${b} sin confirmar. ${libres<0?`<span class="mal">Faltan ${-libres}</span>`:`Quedan ${libres}`}`);
   };
-  const catering = cupo("Cena","cenas",80,"Cenas confirmadas") + cupo("Trasnoche","trasnoches",30,"Trasnoches confirmados");
-  const cobradas = inv.filter(x=>x.tarjeta==="Pagada" && +x.precio>0);
-  const porCobrar = inv.filter(x=>x.tarjeta!=="Pagada" && x.estado!=="No asiste" && +x.precio>0);
-  const sumaT = l => plata(suma(l, x=>+x.precio),"ARS");
-  const tarjetas = caja("Tarjetas cobradas", sumaT(cobradas), `${cobradas.length} pagadas`) + caja("Tarjetas pendientes", sumaT(porCobrar), `${porCobrar.length} sin pagar`);
-  const dinero = ["ARS","USD"].map(m => {
-    const total = suma(datos.servicios.filter(s=>s.moneda===m && ["Señado","Contratado","Comprado"].includes(s.estado)), s=>+s.monto);
-    const pagado = suma(datos.pagos.filter(p=>p.estado==="Pagado" && monedaPactada(p)===m), convertido);
-    return caja(`Saldo en ${m==="ARS"?"pesos":"dólares"}`, plata(total-pagado,m), `Pagado ${plata(pagado,m)} de ${plata(total,m)}`);
-  }).join("");
-  const prox = datos.pagos.filter(p=>p.estado==="Pendiente").sort((a,b)=>(a.fecha||"9").localeCompare(b.fecha||"9")).slice(0,5);
-  return `<div class="grid">${caja("Confirmados",conf,`de ${CAPACIDAD} lugares`)}${caja("Sin confirmar",pend,"personas")}${caja("Lugares libres",CAPACIDAD-conf-pend,"contando pendientes")}${catering}${tarjetas}${dinero}</div>
-  <progress max="${CAPACIDAD}" value="${conf}" aria-label="Capacidad confirmada"></progress>
-  ${conf+pend>CAPACIDAD?`<p class="mal">La lista supera la capacidad del salón.</p>`:""}
-  ${datos.pagos.some(p=>p.estado==="Pagado" && convertido(p)===null)?`<p class="mal">Hay pagos sin cotización: no se descuentan del saldo. Completalos en Pagos.</p>`:""}
-  <h2>Próximos pagos</h2>${prox.map(p=>`<div class="fila"><span>${esc(p.servicio)}: ${esc(p.nombre)}<br><small class="${p.fecha && p.fecha<hoy?"mal":""}">${p.fecha?p.fecha.split("-").reverse().join("/"):"Sin fecha"}${p.fecha && p.fecha<hoy?" (vencido)":""}</small></span><b>${plata(+p.monto||0,p.moneda)}</b></div>`).join("") || "<p>No hay pagos pendientes cargados.</p>"}`;
+  const cobradas = inv.filter(x=>x.tarjeta==="Pagada" && +x.precio>0), porCobrar = inv.filter(x=>x.tarjeta!=="Pagada" && x.estado!=="No asiste" && +x.precio>0);
+  const tarj = (t,l,x) => caja(t,plata(suma(l,i=>+i.precio),"ARS"),`${l.length} ${x}`);
+  const prox = datos.pagos.filter(p=>p.estado==="Pendiente");
+  return `<h2>Presupuesto</h2><div class="caja"><div class="anillo" style="--p:${pct}"><b>${pct}%</b></div><p style="text-align:center;margin:0"><small>del presupuesto abonado</small></p></div>
+  <div class="grid" style="margin-top:10px">${caja("Costo total",doble(pagARS+salARS,pagUSD+salUSD))}${caja("Total pagado",doble(pagARS,pagUSD))}${caja("Saldo pendiente",doble(salARS,salUSD))}</div>
+  <p><small>${ref?`Lo pagado usa la cotización de cada día. El saldo se estima con la última cargada: ${plata(ref,"ARS")}.`:"Cargá un pago con cotización para ver las equivalencias."}</small></p>
+  ${pagados.some(p=>!(+p.cotizacion>0))?'<p class="mal">Hay pagos sin cotización: completala en Pagos.</p>':""}
+  <h2>Gastos por servicio</h2><div class="caja">${dist.map(x=>`<div style="margin:8px 0"><div class="cab"><small>${esc(x.r)}</small><small>${x.t}</small></div><progress max="${max}" value="${x.v}"></progress></div>`).join("")||"<small>Todavía no hay servicios señados o contratados.</small>"}</div>
+  <h2>Invitados</h2><div class="grid">${caja("Confirmados",conf,`de ${CAPACIDAD} lugares`)}${caja("Sin confirmar",pend,"personas")}${caja("Lugares libres",CAPACIDAD-conf-pend,"contando pendientes")}${cupo("Cena","cenas",80,"Cenas")}${cupo("Trasnoche","trasnoches",30,"Trasnoches")}${tarj("Tarjetas cobradas",cobradas,"pagadas")}${tarj("Tarjetas pendientes",porCobrar,"sin pagar")}</div>
+  ${conf+pend>CAPACIDAD?'<p class="mal">La lista supera la capacidad del salón.</p>':""}
+  ${prox.length?`<h2>Pagos pendientes</h2><div class="caja">${prox.map(p=>`<div class="fila"><span>${esc(p.servicio)}<br><small>${esc(p.nombre)} ${fechaAr(p.fecha)}</small></span><b>${plata(+p.monto||0,p.moneda)}</b></div>`).join("")}</div>`:""}`;
 }
 
 const CUPO_MESA = 10; // en la principal no se cuenta a la quinceañera
@@ -157,47 +189,78 @@ function informe(v){
   })) + "<h3>Detalle de pagos</h3>" + tabla(["Fecha","Servicio","Concepto","Importe","Cotización","Estado","Quién"], pagos.map(p=>[fechaAr(p.fecha),p.servicio,p.nombre,plata(+p.monto||0,p.moneda),+p.cotizacion>0?plata(+p.cotizacion,"ARS"):"",p.estado,p.quien]));
 }
 
-function lista(col){
-  const e = datos[col].find(x=>x.id===editando) || {};
-  const campo = c => c.t==="select"
-    ? `<select name="${c.k}">${c.o.map(o=>`<option ${e[c.k]===o?"selected":""}>${o}</option>`).join("")}</select>`
-    : `<input name="${c.k}" type="${c.t}" ${c.t==="number"?'min="0" step="any"':""} ${c.k==="nombre"?"required":""} value="${esc(e[c.k])}">`;
-  const resumen = x => col==="invitados" ? `${x.dni?"DNI "+x.dni+" | ":""}${x.invitacion||"Cena"} | ${x.estado} | ${x.menu}${x.mesa&&x.mesa!=="Sin mesa"?" | "+tituloMesa(x.mesa):""}${+x.precio>0?" | "+plata(+x.precio,"ARS")+" "+(x.tarjeta||"Pendiente"):""}`
-    : col==="servicios" ? `${x.rubro}${x.cantidad?" | "+x.cantidad+" u.":""} | ${x.estado} | ${plata(+x.monto||0,x.moneda)}${x.contacto?" | "+x.contacto:""}`
-    : `${x.servicio} | ${plata(+x.monto||0,x.moneda)} | ${x.estado}${x.fecha?" | "+x.fecha.split("-").reverse().join("/"):""}${x.quien?" | "+x.quien:""}${equivale(x)}`;
-  return `${col==="servicios"?"":botonPdf}<div class="caja"><h2>${editando?"Editar":"Agregar"}</h2><form id="form">${ESQUEMA[col].map(c=>`<label>${c.l}${campo(c)}</label>`).join("")}<button class="pri">Guardar</button>${editando?'<button type="button" data-cancelar>Cancelar</button>':""}</form></div>
-  ${datos[col].map(x=>`<div class="fila"><span><b>${esc(x.nombre)} ${esc(x.apellido)}</b><br><small>${esc(resumen(x))}${x.nota?" | "+esc(x.nota):""}</small></span><span><button data-editar="${x.id}">Editar</button> <button data-borrar="${x.id}">Borrar</button></span></div>`).join("") || "<p>Todavía no hay registros. Cargá el primero arriba.</p>"}`;
-}
+const icono = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICONOS = {inicio:"M3 11l9-8 9 8M5 10v10h14V10",invitados:"M9 11a4 4 0 100-8 4 4 0 000 8M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 7M18 15c3 1 4 3 4 6",mesas:"M3 9h18M6 9v11M18 9v11M8 5h8",servicios:"M12 3l2.7 5.6 6 .8-4.4 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.3 9.4l6-.8z",pagos:"M3 6h18v12H3zM3 10h18M7 15h4"};
+const acciones = x => `<span class="acc"><button data-editar="${x.id}" aria-label="Editar">${icono("M4 20h4L20 8l-4-4L4 16z")}</button><button data-borrar="${x.id}" aria-label="Eliminar">${icono("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13")}</button></span>`;
+const pill = (t,c="") => `<span class="pill ${c}">${esc(t)}</span>`;
+let abierto = false, inicial = {}, busca = "", filtro = "Todos";
+const FILTROS = ["Todos","Confirmado","Pendiente","No asiste","Cena","Trasnoche","Debe tarjeta"];
 
+function formulario(col){
+  const e = datos[col].find(x=>x.id===editando) || inicial;
+  const campo = c => c.t==="select"
+    ? `<select name="${c.k}">${(e[c.k] && !c.o.includes(e[c.k]) ? [e[c.k],...c.o] : c.o).map(o=>`<option ${e[c.k]===o?"selected":""}>${esc(o)}</option>`).join("")}</select>`
+    : `<input name="${c.k}" type="${c.t}" ${c.t==="number"?'min="0" step="any" inputmode="decimal"':""} ${c.k==="nombre"?"required":""} value="${esc(e[c.k])}">`;
+  return `<div class="hoja"><div><h2>${editando?"Editar":"Agregar"}</h2><form id="form">${ESQUEMA[col].map(c=>`<label>${c.l}${campo(c)}</label>`).join("")}<button class="pri">Guardar</button><button type="button" data-cancelar>Cancelar</button></form></div></div>`;
+}
+function tarjetasInvitados(){
+  const l = datos.invitados.filter(x => `${x.nombre} ${x.apellido||""} ${x.dni||""}`.toLowerCase().includes(busca.toLowerCase())
+    && (filtro==="Todos" || x.estado===filtro || (x.invitacion||"Cena")===filtro || (filtro==="Debe tarjeta" && +x.precio>0 && x.tarjeta!=="Pagada")))
+    .sort((a,b)=>`${a.apellido} ${a.nombre}`.localeCompare(`${b.apellido} ${b.nombre}`,"es"));
+  return `<p><small>${l.length} de ${datos.invitados.length}</small></p><div class="ancho">${l.map(x=>`<article class="caja"><div class="cab"><h3>${esc(x.nombre)} ${esc(x.apellido)}</h3>${acciones(x)}</div>
+    ${pill(x.estado,x.estado==="Confirmado"?"ok":x.estado==="No asiste"?"mal":"")}${pill(x.mesa&&x.mesa!=="Sin mesa"?tituloMesa(x.mesa):"Sin mesa","az")}${pill("Menú "+(x.menu||"Común"),"az")}
+    <p style="margin:10px 0 0"><small>${esc([x.invitacion||"Cena",x.grupo,x.dni&&"DNI "+x.dni].filter(Boolean).join(" · "))}${+x.precio>0?`<br>Tarjeta ${plata(+x.precio,"ARS")} · ${esc(x.tarjeta||"Pendiente")}`:""}${x.nota?"<br>"+esc(x.nota):""}</small></p></article>`).join("")||"<p>No hay invitados para mostrar.</p>"}</div>`;
+}
+function bloquesPagos(){
+  return `<div class="ancho">${cuentas().map(c=>{
+    const l = [...c.pagos].sort((a,b)=>(a.fecha||"").localeCompare(b.fecha||""));
+    return `<section class="caja"><h3>${esc(c.rubro.toUpperCase())}</h3><small>Pactado en ${c.moneda}</small>${l.map((p,i)=>`<div class="fila"><span><b>Cuota ${i+1}: ${plata(+p.monto||0,p.moneda)}</b><br><small>${esc(p.nombre)}<br>${fechaAr(p.fecha)||"Sin fecha"} · ${+p.cotizacion>0?`dólar ${plata(+p.cotizacion,"ARS")} · equivale a ${plata(en(p,p.moneda==="ARS"?"USD":"ARS"),p.moneda==="ARS"?"USD":"ARS")}`:"sin cotización"}${p.quien?" · "+esc(p.quien):""}</small><br>${pill(p.estado,p.estado==="Pagado"?"ok":"")}</span>${acciones(p)}</div>`).join("")}
+    <div class="fila"><span>Total pagado</span><b class="ok">${plata(c.pagado,c.moneda)}</b></div>
+    <div class="fila"><span>Saldo pendiente<br><small>${c.total?"de "+plata(c.total,c.moneda):""}</small></span><b>${c.total?plata(c.total-c.pagado,c.moneda):"Falta el precio en Servicios"}</b></div>
+    <button class="pri" style="width:100%" data-nuevo="${esc(c.rubro)}" data-moneda="${c.moneda}">+ Agregar pago</button></section>`;
+  }).join("")||"<p>Cargá un servicio o un pago para empezar.</p>"}</div>`;
+}
+function lista(col){
+  const nombre = {invitados:"invitado",servicios:"servicio",pagos:"pago"}[col];
+  let h = `<div class="barra"><button class="pri" data-nuevo>+ Agregar ${nombre}</button>${col==="servicios"?"":'<button data-pdf>PDF / Imprimir</button>'}</div>`;
+  if (col==="invitados") h += `<div class="barra"><input id="busca" type="search" placeholder="Buscar por nombre o DNI" value="${esc(busca)}">${FILTROS.map(f=>`<button data-filtro="${f}" class="${f===filtro?"act":""}">${f}</button>`).join("")}</div><div id="tarjetas">${tarjetasInvitados()}</div>`;
+  else if (col==="pagos") h += bloquesPagos();
+  else h += `<div class="ancho">${datos.servicios.map(x=>`<article class="caja"><div class="cab"><h3>${esc(x.rubro)}</h3>${acciones(x)}</div><div class="num">${plata(+x.monto||0,x.moneda)}</div>${pill(x.estado,vigente(x)?"ok":"")}<p><small>${esc([x.nombre,x.contacto,x.cantidad&&x.cantidad+" u.",x.nota].filter(Boolean).join(" · "))}</small></p></article>`).join("")||"<p>Todavía no hay servicios.</p>"}</div>`;
+  return h + (abierto ? formulario(col) : "");
+}
 function dibujar(){
   $("nav").hidden = false;
-  $("nav").innerHTML = ["inicio","invitados","mesas","servicios","pagos"].map(v=>`<button data-vista="${v}" class="${v===vista?"act":""}">${v[0].toUpperCase()+v.slice(1)}</button>`).join("");
+  $("nav").innerHTML = Object.keys(ICONOS).map(v=>`<button data-vista="${v}" class="${v===vista?"act":""}">${icono(ICONOS[v])}${v[0].toUpperCase()+v.slice(1)}</button>`).join("");
   $("main").innerHTML = (firebaseConfig?"":'<p class="mal">Modo de prueba: los datos quedan solo en este dispositivo.</p>') + (vista==="inicio"?inicio():vista==="mesas"?mesas():lista(vista));
 }
-// Si otra persona cambia algo mientras estás escribiendo, no se borra tu formulario
-const actualizar = () => { if (!$("form")?.contains(document.activeElement)) dibujar(); };
+// Con un formulario abierto no se redibuja, para no borrar lo que se está escribiendo
+const actualizar = () => { if (!abierto) dibujar(); };
+const cerrar = () => { abierto = false; editando = null; inicial = {}; dibujar(); };
 
+document.addEventListener("input", ev => { if (ev.target.id==="busca") { busca = ev.target.value; $("tarjetas").innerHTML = tarjetasInvitados(); } });
 document.addEventListener("click", async ev => {
-  const d = ev.target.dataset;
+  const b = ev.target.closest("button"); if (!b) return;
+  const d = b.dataset;
   if ("pdf" in d) { $("impresion").innerHTML = informe(vista); print(); }
-  if (d.vista) { vista = d.vista; editando = null; dibujar(); }
-  if (d.editar) { editando = d.editar; dibujar(); scrollTo(0,0); }
-  if ("cancelar" in d) { editando = null; dibujar(); }
-  if (d.borrar && confirm("¿Borrar este registro?")) {
+  if (d.vista) { vista = d.vista; cerrar(); scrollTo(0,0); }
+  if (d.filtro) { filtro = d.filtro; dibujar(); }
+  if ("nuevo" in d) { abierto = true; editando = null; inicial = vista==="pagos" ? {servicio:d.nuevo||RUBROS[0],moneda:d.moneda||"ARS",fecha:hoy,estado:"Pagado"} : {}; dibujar(); }
+  if (d.editar) { abierto = true; editando = d.editar; dibujar(); }
+  if ("cancelar" in d) cerrar();
+  if (d.borrar && confirm("¿Eliminar este registro?")) {
     try { await borrar(vista, d.borrar); } catch { alert("No se pudo borrar. Revisá la conexión."); }
   }
 });
 document.addEventListener("submit", async ev => {
   ev.preventDefault();
-  const v = Object.fromEntries(new FormData(ev.target));
-  if (vista==="pagos" && v.estado==="Pagado" && convertido(v)===null) return alert("Anotá la cotización del dólar del día del pago.");
+  const {id, ...previo} = datos[vista].find(x=>x.id===editando) || {};
+  const v = {...previo, ...Object.fromEntries(new FormData(ev.target))};
+  if (vista==="pagos" && v.estado==="Pagado" && !(+v.monto>0 && +v.cotizacion>0 && v.fecha)) return alert("Completá importe, fecha y cotización del dólar.");
   if (vista==="invitados" && tieneMesa(v) && datos.invitados.filter(x=>x.id!==editando && tieneMesa(x) && x.mesa===v.mesa).length >= CUPO_MESA)
     return alert(`${tituloMesa(v.mesa)} ya está completa (${CUPO_MESA} invitados). Elegí otra mesa.`);
-  const boton = ev.target.querySelector("form .pri, button.pri"); boton.disabled = true;
-  try {
-    await guardar(vista, editando, v);
-    editando = null; document.activeElement.blur(); dibujar();
-  } catch { boton.disabled = false; alert("No se pudo guardar. Revisá la conexión y los permisos."); }
+  const boton = ev.target.querySelector("button.pri"); boton.disabled = true;
+  try { await guardar(vista, editando, v); cerrar(); }
+  catch { boton.disabled = false; alert("No se pudo guardar. Revisá la conexión y los permisos."); }
 });
 
 if (!firebaseConfig) {
